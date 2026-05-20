@@ -93,11 +93,11 @@ export function ComposeBox({ author, onPosted }: Props) {
               <input
                 ref={inputRef}
                 type="file"
-                accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime"
+                accept="image/jpeg,image/png,image/webp,image/gif,audio/mpeg,audio/mp3,audio/wav,audio/ogg,audio/mp4"
                 onChange={handleFileChange}
                 className="sr-only"
               />{" "}
-              📷 Foto / 🎬 Video{" "}
+              📷 Foto / 📢 Audio{" "}
             </label>{" "}
             <button
               type="submit"
