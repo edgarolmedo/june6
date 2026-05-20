@@ -48,15 +48,9 @@ export function PostCard({ post, currentAuthor, onDelete }: Props) {
         </div>
       )}
 
-      {post.mediaUrl && post.mediaType === "VIDEO" && (
+      {post.mediaUrl && post.mediaType === "AUDIO" && (
         <div className="post-media">
-          <video
-            src={post.mediaUrl}
-            controls
-            playsInline
-            className="post-video"
-            preload="metadata"
-          />
+           <audio controls src={post.mediaUrl} preload="metadata" style={{ width: "100%" }} />
         </div>
       )}
     </article>

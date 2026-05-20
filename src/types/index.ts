@@ -2,7 +2,7 @@ export type Post = {
   id: string;
   content: string;
   author: string;
-  mediaType: "IMAGE" | "VIDEO" | null;
+  mediaType: "IMAGE" | "AUDIO" | null;
   mediaUrl: string | null;
   createdAt: string;
 };

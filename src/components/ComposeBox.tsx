@@ -1,6 +1,9 @@
 "use client";
+
 import { useRef, useState } from "react";
+
 type Props = { author: string; onPosted: () => void };
+
 export function ComposeBox({ author, onPosted }: Props) {
   const [content, setContent] = useState("");
   const [file, setFile] = useState<File | null>(null);
@@ -8,18 +11,21 @@ export function ComposeBox({ author, onPosted }: Props) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+
   function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
     const selected = e.target.files?.[0];
     if (!selected) return;
     setFile(selected);
     setPreview(URL.createObjectURL(selected));
   }
+
   function clearFile() {
     setFile(null);
     if (preview) URL.revokeObjectURL(preview);
     setPreview(null);
     if (inputRef.current) inputRef.current.value = "";
   }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!content.trim() && !file) return;
@@ -44,17 +50,17 @@ export function ComposeBox({ author, onPosted }: Props) {
       setLoading(false);
     }
   }
-  const isVideo = file?.type.startsWith("video/");
+
+  const isAudio = file?.type.startsWith("audio/");
+  const isImage = file?.type.startsWith("image/");
+
   return (
     <form className="compose" onSubmit={handleSubmit}>
-      {" "}
       <div className="compose-inner">
-        {" "}
         <div className="compose-avatar">
           {author.charAt(0).toUpperCase()}
-        </div>{" "}
+        </div>
         <div className="compose-body">
-          {" "}
           <textarea
             value={content}
             onChange={(e) => setContent(e.target.value)}
@@ -62,54 +68,50 @@ export function ComposeBox({ author, onPosted }: Props) {
             className="compose-input"
             rows={2}
             maxLength={2000}
-          />{" "}
+          />
+
           {preview && (
             <div className="compose-preview">
-              {" "}
-              {isVideo ? (
-                <video src={preview} className="preview-media" muted />
-              ) : (
-                /* eslint-disable-next-line @next/next/no-img-element */ <img
-                  src={preview}
-                  alt=""
-                  className="preview-media"
-                />
-              )}{" "}
+              {isImage && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={preview} alt="" className="preview-media" />
+              )}
+              {isAudio && (
+                <audio controls src={preview} className="preview-media" />
+              )}
               <button
                 type="button"
                 className="preview-remove"
                 onClick={clearFile}
               >
-                {" "}
-                ×{" "}
-              </button>{" "}
+                ×
+              </button>
             </div>
-          )}{" "}
-          {error && <p className="field-error">{error}</p>}{" "}
+          )}
+
+          {error && <p className="field-error">{error}</p>}
+
           <div className="compose-actions">
-            {" "}
             <label className="compose-attach">
-              {" "}
               <input
                 ref={inputRef}
                 type="file"
-                accept="image/jpeg,image/png,image/webp,image/gif,audio/mpeg,audio/mp3,audio/wav,audio/ogg,audio/mp4"
+                accept="image/jpeg,image/png,image/webp,image/gif,audio/mpeg,audio/mp3,audio/wav,audio/ogg,audio/webm"
                 onChange={handleFileChange}
                 className="sr-only"
-              />{" "}
-              📷 Foto / 📢 Audio{" "}
-            </label>{" "}
+              />
+              📷 Foto / 🎤 Audio
+            </label>
             <button
               type="submit"
               className="btn-primary btn-sm"
               disabled={loading || (!content.trim() && !file)}
             >
-              {" "}
-              {loading ? "..." : "Publicar"}{" "}
-            </button>{" "}
-          </div>{" "}
-        </div>{" "}
-      </div>{" "}
+              {loading ? "..." : "Publicar"}
+            </button>
+          </div>
+        </div>
+      </div>
     </form>
   );
 }

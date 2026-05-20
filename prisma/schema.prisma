@@ -9,7 +9,7 @@ datasource db {
 
 enum MediaType {
   IMAGE
-  VIDEO
+  AUDIO
 }
 
 model Post {

@@ -12,34 +12,36 @@ export { cloudinary };
 export type UploadResult = {
   url: string;
   publicId: string;
-  mediaType: "IMAGE" | "VIDEO";
+  mediaType: "IMAGE" | "AUDIO";
 };
 
 export async function uploadMedia(
   buffer: Buffer,
   mimeType: string
 ): Promise<UploadResult> {
-  const isVideo = mimeType.startsWith("video/");
-  const resourceType = isVideo ? "video" : "image";
-  const folder = process.env.CLOUDINARY_FOLDER ?? "june6-diary";
+  const isAudio = mimeType.startsWith("audio/");
+  const isImage = mimeType.startsWith("image/");
 
+  // Cloudinary usa resource_type "video" para audio también
+  const resourceType = isImage ? "image" : "video";
+
+  const folder = process.env.CLOUDINARY_FOLDER ?? "june6-diary";
   const base64 = `data:${mimeType};base64,${buffer.toString("base64")}`;
 
   const result = await cloudinary.uploader.upload(base64, {
     folder,
     resource_type: resourceType,
-    ...(isVideo && { eager: [{ streaming_profile: "hd" }] }),
   });
 
   return {
     url: result.secure_url,
     publicId: result.public_id,
-    mediaType: isVideo ? "VIDEO" : "IMAGE",
+    mediaType: isAudio ? "AUDIO" : "IMAGE",
   };
 }
 
-export async function deleteMedia(publicId: string, mediaType: "IMAGE" | "VIDEO") {
+export async function deleteMedia(publicId: string, mediaType: "IMAGE" | "AUDIO") {
   await cloudinary.uploader.destroy(publicId, {
-    resource_type: mediaType === "VIDEO" ? "video" : "image",
+    resource_type: mediaType === "AUDIO" ? "video" : "image",
   });
 }
